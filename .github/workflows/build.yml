@@ -66,7 +66,7 @@ jobs:
           node-version: 20
       - name: Build Windows app
         run: |
-          unzip -q ./*.zip -d src
+          7z x ./*.zip -osrc -y > /dev/null
           main=$(find src -path '*/desktop/main.js' -not -path '*/node_modules/*' | head -n 1)
           cd "$(dirname "$main")"
           cp ../web/index.html .
