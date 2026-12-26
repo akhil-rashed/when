@@ -40,8 +40,8 @@ A clean, cute clock app with alarms, world time, home screen widgets and a float
 
 | | | | | |
 |:-:|:-:|:-:|:-:|:-:|
-| <img src="android/app/src/main/res/drawable-nodpi/p0.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p1.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p2.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p3.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p4.png" width="150"> |
-| <img src="android/app/src/main/res/drawable-nodpi/p5.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p6.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p7.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p8.png" width="150"> | <img src="android/app/src/main/res/drawable-nodpi/p9.png" width="150"> |
+| <img src="docs/p0.png" width="150"> | <img src="docs/p1.png" width="150"> | <img src="docs/p2.png" width="150"> | <img src="docs/p3.png" width="150"> | <img src="docs/p4.png" width="150"> |
+| <img src="docs/p5.png" width="150"> | <img src="docs/p6.png" width="150"> | <img src="docs/p7.png" width="150"> | <img src="docs/p8.png" width="150"> | <img src="docs/p9.png" width="150"> |
 
 Home screen, Neon stack, Analog, Calendar, Orange poster,<br>
 Dhaka + London, World board, Blue pill, Sentence, Tower
@@ -50,33 +50,28 @@ Dhaka + London, World board, Blue pill, Sentence, Tower
 
 </div>
 
-## 📁 Project structure
+## 📦 What is inside the zip
 
 ```
-📦 when
+📦 when.zip
  ┣ 🌐 web/        the app UI (index.html)
  ┣ 🤖 android/    native app: alarms, widgets, floating clock
  ┣ 💻 desktop/    Electron app: tray, desktop widgets, notifications
- ┣ 🖼️ docs/       README assets
- ┗ 📜 LICENSE
+ ┗ 🖼️ docs/       logo
 ```
 
-## 🚀 Build it
+## 🚀 Build the APK
 
-### 🤖 Android
+No need to unzip anything. GitHub does it for you.
 
-You need JDK 17, the Android SDK (API 34), Gradle and internet (the font downloads on first build).
-
-```bash
-mkdir -p android/app/src/main/assets
-cp web/index.html android/app/src/main/assets/
-cd android
-gradle assembleRelease
-```
-
-APK: `android/app/build/outputs/apk/release/`
+1. 🔑 Add the repository secrets `KEY_PASS` and `KEY_BASE64`.
+2. ⬆️ Upload the project zip (keep only one zip in the repo).
+3. ⚙️ Open **Actions → Build APK** and wait for the green tick.
+4. 📲 Download **WHEN-apk** and install it.
 
 ### 💻 Desktop (Windows)
+
+Unzip the project, then run:
 
 ```bash
 cp web/index.html desktop/
