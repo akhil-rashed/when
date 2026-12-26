@@ -1,4 +1,4 @@
-name: Build APK
+name: Build and Release
 on:
   push:
   workflow_dispatch:
@@ -42,6 +42,7 @@ jobs:
         with:
           name: WHEN-apk
           path: ${{ env.ROOT }}/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
       - name: Show README pictures
         run: |
           mkdir -p docs
@@ -52,3 +53,50 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Add README pictures"
           git push
+
+  exe:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build Windows app
+        run: |
+          unzip -q ./*.zip -d src
+          main=$(find src -path '*/desktop/main.js' -not -path '*/node_modules/*' | head -n 1)
+          cd "$(dirname "$main")"
+          cp ../web/index.html .
+          npm install
+          npx electron-builder --win --publish never
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp dist/*.exe "$GITHUB_WORKSPACE/out/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WHEN-windows
+          path: out/*.exe
+          if-no-files-found: error
+
+  release:
+    needs: [apk, exe]
+    if: ${{ !cancelled() && needs.apk.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=$(find files -name '*.apk' | head -n 1)
+          mv "$apk" files/WHEN.apk
+          cp ./*.zip files/WHEN-source.zip
+          gh release create "v$GITHUB_RUN_NUMBER" files/WHEN.apk files/WHEN-source.zip $(find files -name '*.exe') \
+            --target "$GITHUB_SHA" --title "WHEN v$GITHUB_RUN_NUMBER" --latest \
+            --notes "Android: WHEN.apk. Windows: WHEN-setup.exe or WHEN-portable.exe. Project code: WHEN-source.zip."
